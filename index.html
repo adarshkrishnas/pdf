@@ -5,26 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Physics Notes – Nuclei & Semiconductor Electronics</title>
   <style>
-    body { margin: 0; font-family: sans-serif; background: #f4f4f4; }
-    h2 { margin: 12px; }
-    .note { margin-bottom: 24px; }
-    iframe { width: 100%; height: 100vh; border: 0; display: block; }
-    .fallback { margin: 0 12px 8px; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: sans-serif; background: #f4f4f4; }
+    body { display: flex; flex-direction: column; }
+
+    .tabs { display: flex; gap: 8px; padding: 8px; background: #fff; border-bottom: 1px solid #ddd; }
+    .tab {
+      flex: 1; padding: 12px 8px; border: 2px solid #1a73e8; border-radius: 8px;
+      background: #fff; color: #1a73e8; font-size: 15px; font-weight: bold; cursor: pointer;
+    }
+    .tab.active { background: #1a73e8; color: #fff; }
+
+    .open-link { padding: 6px 12px; background: #fff; font-size: 14px; }
+
+    .viewer { flex: 1; display: none; flex-direction: column; min-height: 0; }
+    .viewer.active { display: flex; }
+    iframe { flex: 1; width: 100%; border: 0; }
   </style>
 </head>
 <body>
 
-  <div class="note">
-    <h2>13. Nuclei</h2>
-    <p class="fallback"><a href="1.pdf" target="_blank">Open PDF in a new tab</a></p>
+  <div class="tabs">
+    <button class="tab active" data-target="nuclei">13. Nuclei</button>
+    <button class="tab" data-target="semi">14. Semiconductor Electronics</button>
+  </div>
+
+  <div id="nuclei" class="viewer active">
+    <div class="open-link"><a href="1.pdf" target="_blank">Open PDF in a new tab</a></div>
     <iframe src="1.pdf"></iframe>
   </div>
 
-  <div class="note">
-    <h2>14. Semiconductor Electronics</h2>
-    <p class="fallback"><a href="2.pdf" target="_blank">Open PDF in a new tab</a></p>
+  <div id="semi" class="viewer">
+    <div class="open-link"><a href="2.pdf" target="_blank">Open PDF in a new tab</a></div>
     <iframe src="2.pdf"></iframe>
   </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.viewer').forEach(function (v) { v.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
 
 </body>
 </html>
